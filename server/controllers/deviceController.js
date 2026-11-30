@@ -1,6 +1,6 @@
 const path = require('path');
 const uuid = require('uuid');
-const {Device} = require('../models/models');
+const {Device, DeviceInfo} = require('../models/models');
 const ApiError = require('../error/apiError')
 
 class DeviceController {
@@ -11,6 +11,17 @@ class DeviceController {
             const fileName = uuid.v4() + '.jpg';
             img.mv(path.resolve(__dirname, '..', 'static', fileName));
             const device = await Device.create({name, price, brandId, typeId, img: fileName});
+
+            if (info) {
+                const deviceInfo = JSON.parse(info);
+                deviceInfo.forEach(async (item) => {
+                    await DeviceInfo.create({
+                        title: item.title,
+                        description: item.description,
+                        deviceId: device.id
+                    })
+                })
+            }
             return res.json(device);
         } catch (error) {
             next(ApiError.badRequest(error.message))
@@ -19,16 +30,19 @@ class DeviceController {
 
     async getAllDevices(req, res, next) {
         try {
-            const {brandId, typeId} = req.query;
+            let {brandId, typeId, limit, page} = req.query;
+            page = Number(page) || 1;
+            limit = Number(limit) || 9;
+            const offset = (page - 1) * limit;
             let devices;
             if (brandId && typeId) {
-                devices = await Device.findAll({where: {brandId, typeId}});
+                devices = await Device.findAndCountAll({where: {brandId, typeId}, limit, offset});
             } else if (brandId) {
-                devices = await Device.findAll({where: {brandId}});
+                devices = await Device.findAndCountAll({where: {brandId}, limit, offset});
             } else if (typeId) {
-                devices = await Device.findAll({where: {typeId}});
+                devices = await Device.findAndCountAll({where: {typeId}, limit, offset});
             } else {
-                devices = await Device.findAll();
+                devices = await Device.findAndCountAll({limit, offset});
             }
             return res.json(devices);
         } catch (error) {
@@ -36,8 +50,17 @@ class DeviceController {
         }
     }
 
-    async getOneDevice(req, res) {
-
+    async getOneDevice(req, res, next) {
+        try {
+            const {id} = req.params;
+            const device = await Device.findOne({
+                where: {id},
+                include: [{model: DeviceInfo, as: 'info'}]
+            });
+            return res.json(device);
+        } catch (error) {
+            next(ApiError.badRequest(error.message))
+        }
     }
 }
 
