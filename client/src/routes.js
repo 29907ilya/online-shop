@@ -1,11 +1,8 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Auth from '../pages/Auth';
-import Shop from '../pages/Shop';
-import Devices from '../pages/Devices';
-import DevicePage from '../pages/DevicePage';
-import Admin from '../pages/Admin';
-import Basket from '../pages/Basket';
+import Auth from './pages/Auth';
+import Shop from './pages/Shop';
+import DevicePage from './pages/DevicePage';
+import Admin from './pages/Admin';
+import Basket from './pages/Basket';
 import { ADMIN_ROUTE, LOGIN_ROUTE, REGISTRATION_ROUTE, SHOP_ROUTE, DEVICE_ROUTE, BASKET_ROUTE } from './utils/constants';
 
 export const authRoutes = [
