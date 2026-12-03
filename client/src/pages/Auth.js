@@ -28,13 +28,13 @@ const Auth = () => {
             className="d-flex justify-content-center align-items-center"
             style={{height: viewportHeight - 56}}
             >
-                   <Card className="p-10" style={{width: 600, height: 300}}>
-                    <h2 className="text-center mt-5 mb-5"> {isLogin ? 'Authorization' : 'Registration'}</h2>
+                   <Card className="p-5" style={{width: 600, height: 330,}}>
+                    <h2 className="text-center"> {isLogin ? 'Authorization' : 'Registration'}</h2>
                         <Form className="d-flex flex-column gap-3">
                            <Form.Control className="mt-3" type="email" placeholder="Enter email" />
                            <Form.Control className="mt-3" type="password" placeholder="Enter password" />
                            <div className="d-flex justify-content-between pl-2 pr-2">
-                            <div className="col-6">
+                            <div className="col-6 d-flex align-items-center">
                                 {isLogin ? <div>
                                     No account?
                                 <NavLink style={{textDecoration: 'none', color: 'blue', marginLeft: 5}} to={REGISTRATION_ROUTE}> Register </NavLink>

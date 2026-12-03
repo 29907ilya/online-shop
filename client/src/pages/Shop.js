@@ -1,10 +1,22 @@
 import React from 'react';
+import { Container, Row, Col } from 'react-bootstrap';
+import TypeBar from './TypeBar';
+import BrandBar from './BrandBar';
+import DeviceList from './DeviceList';
 
 const Shop = () => {
     return (
-        <div>
-            <h1>Shop</h1>
-        </div>
+        <Container className="mt-3">
+            <Row className="">
+                <Col md={2}>
+                    <TypeBar />
+                </Col>
+                <Col md={9} className="d-flex flex-column flex-wrap">
+                    <BrandBar />
+                    <DeviceList />
+                </Col>
+            </Row>
+        </Container>
     );
 };
 

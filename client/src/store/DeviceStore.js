@@ -23,6 +23,8 @@ export default class DeviceStore {
             {id: 4, name: 'AirPods Pro', price: 200, rating: 4.8, img: 'https://via.placeholder.com/150'},
             {id: 5, name: 'Apple Watch', price: 300, rating: 4.9, img: 'https://via.placeholder.com/150'},
         ];
+        this._selectedType = {};
+        this._selectedBrand = {};
         makeAutoObservable(this);
     }
     setTypes(types) {
@@ -33,6 +35,18 @@ export default class DeviceStore {
     }
     setDevices(devices) {
         this._devices = devices;
+    }
+    setSelectedType(type) {
+        this._selectedType = type;
+    }
+    setSelectedBrand(brand) {
+        this._selectedBrand = brand;
+    }
+    get selectedType() {
+        return this._selectedType;
+    }
+    get selectedBrand() {
+        return this._selectedBrand;
     }
     get types() {
         return this._types;
